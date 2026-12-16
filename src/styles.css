@@ -534,3 +534,82 @@ label.list-item {
   .tabs-panel:nth-child(3) {
   display: block;
 }
+
+/* Job ad */
+.job-ad .list-heading {
+  padding-right: var(--spacer-48);
+}
+.job-title,
+.job-ad svg {
+  color: var(--color-red);
+}
+.job-ending {
+  white-space: nowrap;
+}
+.job-marks {
+  display: inline-flex;
+}
+.job-siren {
+  position: absolute;
+  top: 0;
+  right: var(--spacer-16);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .job-marks {
+    animation: job-reset 4s infinite;
+  }
+  .job-marks span {
+    transform-origin: bottom;
+    animation: job-pop 4s infinite both;
+  }
+  .job-marks span:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  .job-marks span:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  .job-rays {
+    animation: flash 1s steps(2, jump-none) infinite;
+  }
+  .job-sweep {
+    animation: sweep 1s ease-in-out infinite;
+  }
+}
+@keyframes job-pop {
+  0%, 15% { opacity: 0; transform: scale(0.6); }
+  18% { opacity: 1; transform: scale(1.25); }
+  21%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes job-reset {
+  0%, 13%, 80%, 100% { opacity: 0; }
+  15%, 75% { opacity: 1; }
+}
+@keyframes flash {
+  to { opacity: 0; }
+}
+@keyframes sweep {
+  50% { transform: translateX(5px); }
+}
+.job-description {
+  padding: 1em;
+  line-height: 1.55;
+}
+.job-description p {
+  margin: 0;
+}
+.job-description p + p {
+  margin-top: 1lh;
+}
+.job-ad li + li::before {
+  content: "";
+  display: block;
+  margin-left: var(--spacer-24);
+  border-top: 1px solid var(--color-fg-2);
+}
+.job-ad .list-item {
+  padding: 1em var(--spacer-40) 1em var(--spacer-24);
+}
+.job-ad .list-item svg {
+  width: 24px;
+  height: 24px;
+}

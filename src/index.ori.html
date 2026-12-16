@@ -115,19 +115,21 @@
       </ul>
     </header>
 
+    ${components/JobAd.ori.html()}
+
     <!-- Blog ============================================================== -->
     <div class="sect" id="blog">
       <h2 class="list-heading">
         I’m
-        <a href="https://blog.jim-nielsen.com" style="color: var(--color-red)"
+        <a href="https://blog.jim-nielsen.com" style="color: var(--color-indigo)"
           >Blogging</a
         >
         <a
           href="https://blog.jim-nielsen.com/feed.xml"
           title="RSS Feed"
-          style="color: var(--color-red)"
+          style="color: var(--color-indigo)"
         >
-          ${<svgs/heroicon-rss.svg>}
+          ${<icons.ori/rss.svg>}
         </a>
       </h2>
 
@@ -233,7 +235,7 @@
           title="RSS Feed"
           style="color: var(--color-blue)"
         >
-          ${<svgs/heroicon-rss.svg>}
+          ${<icons.ori/rss.svg>}
         </a>
       </h2>
       <ul class="list list--has-dividers">
@@ -272,7 +274,7 @@
           title="RSS Feed"
           style="color: var(--color-pink)"
         >
-          ${<svgs/heroicon-rss.svg>}
+          ${<icons.ori/rss.svg>}
         </a>
       </h2>
       <a href="https://www.iosicongallery.com">
@@ -317,7 +319,7 @@
           title="RSS Feed"
           style="color: var(--color-teal)"
         >
-          ${<svgs/heroicon-rss.svg>}
+          ${<icons.ori/rss.svg>}
         </a>
       </h2>
 
@@ -359,7 +361,7 @@
           title="JSON Feed"
           style="color: var(--color-purple)"
         >
-          ${<svgs/heroicon-rss.svg>}
+          ${<icons.ori/rss.svg>}
         </a>
       </h2>
       <a href="https://pies.jim-nielsen.com">
@@ -648,6 +650,16 @@
     <div class="sect" id="employment">
       <h2 class="list-heading" style="opacity: 0.75">I’m Employable</h2>
       <ul class="list list--has-dividers">
+        <li>
+          <a
+            href="mailto:jimniels+hire.me.www@gmail.com?subject=I%20want%20to%20employ%20you"
+            class="list-item list-item--gap list-item--link"
+            style="color: var(--color-red)"
+          >
+            <span class="list-item__primary">{{Your company here}}</span>
+            <span class="list-item__secondary ml-auto" style="color: inherit">2027–</span>
+          </a>
+        </li>
         ${Tree.map((data/employment.yml).slice(0,7), (job) => `
         <li>
           <a
