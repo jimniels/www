@@ -546,27 +546,38 @@ label.list-item {
 .job-ending {
   white-space: nowrap;
 }
-.job-marks {
-  display: inline-flex;
-}
 .job-siren {
   position: absolute;
   top: 0;
   right: var(--spacer-16);
 }
+@property --job-count {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 20;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .job-marks {
-    animation: job-reset 4s infinite;
+  .job-title {
+    /* Keep the full text in the layout while the cursor advances. */
+    animation: job-type 6s step-end infinite;
   }
-  .job-marks span {
-    transform-origin: bottom;
-    animation: job-pop 4s infinite both;
+  .job-letter {
+    --distance: calc(var(--job-count) - var(--i));
+    --visible: clamp(0, var(--distance), 1);
+    color: color-mix(in srgb, currentColor calc(var(--visible) * 100%), transparent);
   }
-  .job-marks span:nth-child(2) {
-    animation-delay: 0.25s;
+  .job-letter::before,
+  .job-title::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 1.1em;
+    background: var(--color-red);
+    opacity: calc(1 - abs(var(--distance)));
   }
-  .job-marks span:nth-child(3) {
-    animation-delay: 0.5s;
+  .job-title::after {
+    --distance: calc(var(--job-count) - 20);
+    animation: job-blink 6s step-end infinite;
   }
   .job-rays {
     animation: flash 1s steps(2, jump-none) infinite;
@@ -575,14 +586,15 @@ label.list-item {
     animation: sweep 1s ease-in-out infinite;
   }
 }
-@keyframes job-pop {
-  0%, 15% { opacity: 0; transform: scale(0.6); }
-  18% { opacity: 1; transform: scale(1.25); }
-  21%, 100% { opacity: 1; transform: scale(1); }
+@keyframes job-type {
+  0% { --job-count: 0; animation-timing-function: steps(20); }
+  30% { --job-count: 20; }
+  80% { --job-count: 20; background: color-mix(in srgb, var(--color-blue) 20%, transparent); }
+  92%, 100% { --job-count: 0; background: transparent; }
 }
-@keyframes job-reset {
-  0%, 13%, 80%, 100% { opacity: 0; }
-  15%, 75% { opacity: 1; }
+@keyframes job-blink {
+  30%, 46%, 62% { visibility: visible; }
+  38%, 54%, 70%, 100% { visibility: hidden; }
 }
 @keyframes flash {
   to { opacity: 0; }
