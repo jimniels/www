@@ -66,12 +66,17 @@
 }
 
 html {
-  background: var(--color-frame);
+  --top-color: var(--color-frame);
+  background: var(--top-color);
   font-size: 1rem;
   line-height: 1.2;
   color-scheme: light dark;
   color: var(--color-text);
   scroll-behavior: smooth;
+}
+
+html.past-header {
+  --top-color: var(--color-bg);
 }
 
 body {
@@ -395,9 +400,9 @@ label.list-item {
       display: block;
       position: fixed;
       inset: 0 0 auto;
-      height: 8px;
+      height: max(12px, env(safe-area-inset-top));
       z-index: 2;
-      background-color: var(--color-frame);
+      background-color: var(--top-color);
       pointer-events: none;
     }
   }

@@ -72,7 +72,7 @@
     ></script> -->
   </head>
   <body>
-    <!-- iOS Safari samples this fixed strip to match the status bar to the page frame. -->
+    <!-- iOS Safari samples this fixed strip for the status bar color. -->
     <div class="status-bar-tint" aria-hidden="true"></div>
     <!-- <jim-site-switcher subdomain="www"></jim-site-switcher> -->
     <!-- Header ============================================================ -->
@@ -115,6 +115,24 @@
         </li> -->
       </ul>
     </header>
+    <script type="module">
+      const theme = document.querySelector('meta[name="theme-color"]');
+      const root = document.documentElement;
+
+      function updateThemeColor() {
+        theme.content = getComputedStyle(root).backgroundColor;
+      }
+
+      new IntersectionObserver(([entry]) => {
+        root.classList.toggle("past-header", !entry.isIntersecting);
+        updateThemeColor();
+      }).observe(document.querySelector(".header"));
+
+      matchMedia("(prefers-color-scheme: dark)").addEventListener(
+        "change",
+        updateThemeColor
+      );
+    </script>
 
     <!-- Blog ============================================================== -->
     <div class="sect" id="blog">
