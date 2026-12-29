@@ -1,5 +1,6 @@
 {
   ...(../static)
+  heroicon-chevron-down.svg = icons.ori/chevron-down.svg
   index.html = index.ori.html()
   blank = {
     index.html = blank.html

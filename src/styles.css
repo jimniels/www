@@ -539,3 +539,94 @@ label.list-item {
   .tabs-panel:nth-child(3) {
   display: block;
 }
+
+/* Job ad */
+.job-ad .list-heading {
+  padding-right: var(--spacer-48);
+}
+.job-title,
+.job-ad svg {
+  color: var(--color-red);
+}
+.job-ending {
+  white-space: nowrap;
+}
+.job-siren {
+  position: absolute;
+  top: 0;
+  right: var(--spacer-16);
+}
+@property --job-count {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 20;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .job-title {
+    /* Keep the full text in the layout while the cursor advances. */
+    animation: job-type 6s step-end infinite;
+  }
+  .job-letter {
+    --distance: calc(var(--job-count) - var(--i));
+    --visible: clamp(0, var(--distance), 1);
+    color: color-mix(in srgb, currentColor calc(var(--visible) * 100%), transparent);
+  }
+  .job-letter::before,
+  .job-title::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 1.1em;
+    background: var(--color-red);
+    opacity: calc(1 - abs(var(--distance)));
+  }
+  .job-title::after {
+    --distance: calc(var(--job-count) - 20);
+    animation: job-blink 6s step-end infinite;
+  }
+  .job-rays {
+    animation: flash 1s steps(2, jump-none) infinite;
+  }
+  .job-sweep {
+    animation: sweep 1s ease-in-out infinite;
+  }
+}
+@keyframes job-type {
+  0% { --job-count: 0; animation-timing-function: steps(20); }
+  30% { --job-count: 20; }
+  80% { --job-count: 20; background: color-mix(in srgb, var(--color-blue) 20%, transparent); }
+  92%, 100% { --job-count: 0; background: transparent; }
+}
+@keyframes job-blink {
+  30%, 46%, 62% { visibility: visible; }
+  38%, 54%, 70%, 100% { visibility: hidden; }
+}
+@keyframes flash {
+  to { opacity: 0; }
+}
+@keyframes sweep {
+  50% { transform: translateX(5px); }
+}
+.job-description {
+  padding: 1em;
+  line-height: 1.55;
+}
+.job-description p {
+  margin: 0;
+}
+.job-description p + p {
+  margin-top: 1lh;
+}
+.job-ad li + li::before {
+  content: "";
+  display: block;
+  margin-left: var(--spacer-24);
+  border-top: 1px solid var(--color-fg-2);
+}
+.job-ad .list-item {
+  padding: 1em var(--spacer-40) 1em var(--spacer-24);
+}
+.job-ad .list-item svg {
+  width: 24px;
+  height: 24px;
+}
